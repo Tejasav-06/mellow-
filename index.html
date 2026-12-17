@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10110f" />
+    <title>mellow — music for right now</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="mellow home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>mellow<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="Discover"><span class="nav-icon">⌂</span>Discover</button>
+          <button class="nav-link" data-view="Your library"><span class="nav-icon">▤</span>Your library</button>
+          <button class="nav-link" data-view="Radio"><span class="nav-icon">◉</span>Radio</button>
+        </nav>
+
+        <div class="sidebar-label playlist-label">YOUR PLAYLISTS <button class="add-playlist" aria-label="Create playlist">+</button></div>
+        <nav class="playlist-nav" aria-label="Your playlists">
+          <button class="playlist-link"><span class="playlist-dot dot-lime"></span>Sunday reset</button>
+          <button class="playlist-link"><span class="playlist-dot dot-lilac"></span>Soft focus</button>
+          <button class="playlist-link"><span class="playlist-dot dot-coral"></span>Little joys</button>
+          <button class="playlist-link"><span class="playlist-dot dot-blue"></span>After hours</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-spark">✳</span>
+          <p>Good music meets you where you are.</p>
+        </div>
+        <button class="profile-button">
+          <span class="profile-avatar">A</span>
+          <span class="profile-copy"><strong>Alex Morgan</strong><small>Free account</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>YOUR SPACE</span><span class="breadcrumb-slash">/</span><strong>Discover</strong></div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Search songs, artists, moods..." aria-label="Search music" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="spotify-connect-button" id="spotify-connect" type="button">Connect Spotify</button>
+          <button class="icon-button notification-button" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+        </header>
+
+        <div class="content-scroll">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow" id="date-label">A LITTLE SPACE FOR YOU</p>
+              <h1>Find your <span>feeling.</span></h1>
+              <p class="welcome-subtitle">A good song can change the whole moment.</p>
+            </div>
+            <label class="weather-select">
+              <span class="weather-icon" id="weather-icon">☔</span>
+              <span class="weather-copy"><small>THE WEATHER</small><select id="weather-select" aria-label="Select the weather"><option value="rainy">Rainy · 16°</option><option value="sunny">Sunny · 22°</option><option value="cloudy">Cloudy · 18°</option><option value="snowy">Snowy · 2°</option></select></span>
+              <span class="select-chevron">⌄</span>
+            </label>
+          </section>
+
+          <section class="hero-card">
+            <div class="hero-content">
+              <span class="hero-kicker"><span class="live-dot"></span> YOUR PERSONAL SOUNDTRACK</span>
+              <h2>Music that<br />gets <em>you.</em></h2>
+              <p>Tell me what’s going on. I’ll find the sound for it.</p>
+              <button class="hero-cta" id="talk-button">Talk to your music companion <span>↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
+              <div class="hero-sun"></div><div class="hero-horizon"></div>
+              <div class="hero-caption">take a breath<br /><span>you’re right on time</span></div>
+              <span class="hero-star star-one">✳</span><span class="hero-star star-two">✦</span>
+            </div>
+          </section>
+
+          <section class="mood-section">
+            <div class="section-heading mood-heading">
+              <div><p class="eyebrow">CHECKING IN</p><h2>How are you feeling?</h2></div>
+              <span class="mood-hint">Pick a mood to tune your mix <span>↘</span></span>
+            </div>
+            <div class="mood-chips" role="group" aria-label="Choose your mood">
+              <button class="mood-chip selected" data-mood="chill"><span>☁</span> A little chill</button>
+              <button class="mood-chip" data-mood="happy"><span>☼</span> Pretty good</button>
+              <button class="mood-chip" data-mood="focus"><span>◉</span> Need focus</button>
+              <button class="mood-chip" data-mood="energy"><span>↗</span> Need a boost</button>
+              <button class="mood-chip" data-mood="melancholy"><span>☾</span> In my feels</button>
+            </div>
+          </section>
+
+          <section class="recommendations-section">
+            <div class="section-heading">
+              <div><p class="eyebrow">MADE FOR THIS MOMENT</p><h2 id="recommendation-title">A softer kind of rainy day</h2></div>
+              <button class="text-button" id="refresh-button">Refresh mix <span>↻</span></button>
+            </div>
+            <div class="track-grid" id="track-grid"></div>
+          </section>
+
+          <section class="made-for-you">
+            <div class="section-heading">
+              <div><p class="eyebrow">A LITTLE MORE YOU</p><h2>Made for your day</h2></div>
+              <button class="text-button" id="see-all-button">See all <span>→</span></button>
+            </div>
+            <div class="mix-grid">
+              <button class="mix-card mix-focus" data-mix="focus"><span class="mix-art">◌</span><span class="mix-copy"><small>YOUR DAILY MIX</small><strong>Easy does it</strong><span>For the slower moments</span></span><span class="mix-arrow">↗</span></button>
+              <button class="mix-card mix-sun" data-mix="happy"><span class="mix-art">✳</span><span class="mix-copy"><small>YOUR DAILY MIX</small><strong>Good things ahead</strong><span>A little light in your day</span></span><span class="mix-arrow">↗</span></button>
+              <button class="mix-card mix-night" data-mix="melancholy"><span class="mix-art">☾</span><span class="mix-copy"><small>YOUR DAILY MIX</small><strong>After the rain</strong><span>For feeling it all</span></span><span class="mix-arrow">↗</span></button>
+            </div>
+          </section>
+          <footer class="page-footer">Made for the moment you’re in <span>✳</span></footer>
+        </div>
+      </main>
+
+      <aside class="companion-panel" id="companion-panel" aria-label="Your music companion">
+        <div class="companion-header">
+          <div class="companion-identity">
+            <div class="companion-avatar"><span>m</span><i></i></div>
+            <div><strong>mellow AI</strong><small><span class="online-dot"></span> Demo · local suggestions</small></div>
+          </div>
+          <button class="icon-button companion-menu" aria-label="More companion options">···</button>
+        </div>
+        <div class="chat-context"><span class="context-spark">✳</span><span>Listening for your mood, the weather & the atmosphere around you.</span></div>
+        <div class="chat-messages" id="chat-messages" aria-live="polite">
+          <div class="chat-time">TODAY, JUST NOW</div>
+          <div class="message-row assistant-row"><div class="message-avatar">m</div><div class="message-bubble assistant-bubble"><p>Hey Alex! ☁️</p><p>It’s a rainy kind of day out there. What’s on your mind? I’ll find something that feels right.</p></div></div>
+          <div class="quick-prompts">
+            <button data-prompt="I need something cozy for this rainy day">☔ Something cozy</button>
+            <button data-prompt="I need a little energy">↗ A little energy</button>
+            <button data-prompt="Help me focus">◉ Help me focus</button>
+          </div>
+        </div>
+        <form class="chat-composer" id="chat-form">
+          <textarea id="chat-input" rows="1" placeholder="Tell me how you’re feeling..." aria-label="Message your music companion"></textarea>
+          <div class="composer-bottom"><button class="composer-add" type="button" aria-label="More options">＋</button><span class="composer-hint">Your words shape your mix</span><button class="send-button" type="submit" aria-label="Send message">↑</button></div>
+        </form>
+        <div class="chat-disclaimer" id="integration-status">Demo preview: suggestions use built-in examples. No live AI, weather service, or music streaming is connected yet.</div>
+      </aside>
+    </div>
+
+    <footer class="player-bar" aria-label="Music player">
+      <div class="now-playing">
+        <div class="mini-cover" id="player-cover"><span>♫</span></div>
+        <div class="now-playing-copy"><strong id="player-title">Choose a song</strong><small id="player-artist">Your moment, your music</small></div>
+        <button class="player-like" id="like-button" aria-label="Save song">♡</button>
+      </div>
+      <div class="player-controls">
+        <div class="control-buttons"><button aria-label="Shuffle" class="subtle-control">⤨</button><button aria-label="Previous song" class="subtle-control">|◀</button><button class="main-play-button" id="player-play" aria-label="Play">▶</button><button aria-label="Next song" class="subtle-control">▶|</button><button aria-label="Repeat" class="subtle-control">↻</button></div>
+        <div class="progress-row"><span id="elapsed-time">0:00</span><input id="progress-slider" type="range" min="0" max="100" value="0" aria-label="Track progress" /><span id="duration-time">0:00</span></div>
+        <iframe class="spotify-player" id="spotify-player" title="Spotify track player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" hidden></iframe>
+      </div>
+      <div class="player-extras"><button class="subtle-control" aria-label="Queue">☷</button><button class="subtle-control volume-icon" aria-label="Volume">◖</button><input type="range" min="0" max="100" value="72" aria-label="Volume" /></div>
+    </footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
